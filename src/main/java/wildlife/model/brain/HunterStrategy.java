@@ -113,14 +113,12 @@ public class HunterStrategy extends AbstractSurvivalStrategy {
                     if (dist <= attackRange) {
                         // Mồi trong tầm -> Cắn
                         attackAndEatIfKilled(self, env, target);
-                        self.performAttack(target, attackDamage);
                     } else {
                         // Mồi ngoài tầm -> Đuổi theo
                         for (int i = 0; i < chaseSteps; i++) {
                             moveToward(self, target.getPosition(), env);
                             if (self.getPosition().distanceTo(target.getPosition()) <= attackRange) {
                                 attackAndEatIfKilled(self, env, target);
-                                self.performAttack(target, attackDamage);
                                 break;
                             }
                         }
@@ -182,7 +180,7 @@ public class HunterStrategy extends AbstractSurvivalStrategy {
     }
 
     private void attackAndEatIfKilled(Animal self, Environment env, Animal target) {
-        target.decreaseHp(attackDamage);
+        self.performAttack(target, attackDamage);
         if (!target.isAlive()) {
             self.getStats().consume(target.getStats().getNutritionalValue(), false);
             self.pauseAfterEating();
